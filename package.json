@@ -1,0 +1,44 @@
+{
+  "name": "invoice-approval-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP App for reviewing sample invoices and expenses. In-memory demo data, no accounting login.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:ui": "vite build",
+    "build:server": "tsc -p tsconfig.json",
+    "build": "npm run build:ui && npm run build:server",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.ui.json --noEmit",
+    "start": "tsx src/server/main.ts",
+    "start:http": "tsx src/server/main.ts --http --port 3001",
+    "dev:ui": "vite --host 127.0.0.1 --port 43123",
+    "test": "npm run build:ui && tsx --test test/*.ts",
+    "smoke:ui": "tsx scripts/smoke-ui.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/express": "^2.0.2",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "playwright": "1.57",
+    "tsx": "^4.23.15",
+    "typescript": "5.9",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

@@ -81,10 +81,10 @@ That speaks MCP on stdin and stdout. It does not print a banner, because stdout 
 Streamable HTTP, for a host that connects by URL:
 
 ```bash
-npm start -- --http --port 3001
+npm start -- --http --port 3002
 ```
 
-The MCP endpoint is `http://127.0.0.1:3001/mcp`. A health check is at `http://127.0.0.1:3001/health`. The default port is 3001. Override it with `--port`, `--port=43117`, or the `PORT` environment variable. The process listens on `127.0.0.1` unless you set `--host`.
+The MCP endpoint is `http://127.0.0.1:3002/mcp`. A health check is at `http://127.0.0.1:3002/health`. The default port is 3002. Override it with `--port`, `--port=43117`, or the `PORT` environment variable. The process listens on `127.0.0.1` unless you set `--host`.
 
 Restart the process to drop the in-memory queue, or call `reset_demo_data`. HTTP requests in one process share that queue. Two processes do not.
 
@@ -92,7 +92,7 @@ Compiled entry, after `npm run build`:
 
 ```bash
 node dist/server/main.js
-node dist/server/main.js --http --port 3001
+node dist/server/main.js --http --port 3002
 ```
 
 ## Cursor
@@ -112,13 +112,13 @@ Stdio:
 }
 ```
 
-HTTP, with `npm start -- --http --port 3001` already running:
+HTTP, with `npm start -- --http --port 3002` already running:
 
 ```json
 {
   "mcpServers": {
     "invoice-approval-desk": {
-      "url": "http://127.0.0.1:3001/mcp"
+      "url": "http://127.0.0.1:3002/mcp"
     }
   }
 }
@@ -148,7 +148,7 @@ Stdio, with your real project path:
 
 Quit and reopen Claude Desktop so it reloads the config. Then ask Claude to open the approval desk.
 
-Claude's custom connector UI connects to a public HTTPS URL, not to your laptop. For HTTP mode, run `npm start -- --http --port 3001` and expose `http://127.0.0.1:3001/mcp` with a tunnel only if you mean to. The server has no authentication. Keep it on localhost unless you are the only person who can reach it.
+Claude's custom connector UI connects to a public HTTPS URL, not to your laptop. For HTTP mode, run `npm start -- --http --port 3002` and expose `http://127.0.0.1:3002/mcp` with a tunnel only if you mean to. The server has no authentication. Keep it on localhost unless you are the only person who can reach it.
 
 ## VS Code
 
@@ -161,7 +161,7 @@ HTTP instead of stdio:
   "servers": {
     "invoice-approval-desk": {
       "type": "http",
-      "url": "http://127.0.0.1:3001/mcp"
+      "url": "http://127.0.0.1:3002/mcp"
     }
   }
 }
@@ -211,7 +211,7 @@ npm run smoke:ui
 npm run dev:ui      # Vite preview on port 43123
 npm run build:ui    # dist/mcp-app.html only
 npm run build:server
-npm start -- --http --port 3001
+npm start -- --http --port 3002
 ```
 
 The view source is `src/ui`. `src/domain` is the queue, shared by the server and the standalone preview. `src/server` registers the tools and the resource.

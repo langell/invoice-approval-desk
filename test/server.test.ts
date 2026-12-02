@@ -188,10 +188,18 @@ describe("MCP tools and UI resource", () => {
 describe("cli", () => {
   it("defaults to stdio and accepts an HTTP port", () => {
     assert.equal(parseArgs([]).http, false);
+    const previousPort = process.env.PORT;
+    delete process.env.PORT;
+    try {
+      assert.equal(parseArgs([]).port, 3002);
+    } finally {
+      if (previousPort === undefined) delete process.env.PORT;
+      else process.env.PORT = previousPort;
+    }
     assert.equal(parseArgs(["--stdio"]).http, false);
     const http = parseArgs(["--http", "--port", "43117"]);
     assert.equal(http.http, true);
     assert.equal(http.port, 43117);
-    assert.equal(parseArgs(["--port=3001", "--http"]).port, 3001);
+    assert.equal(parseArgs(["--port=3002", "--http"]).port, 3002);
   });
 });

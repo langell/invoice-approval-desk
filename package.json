@@ -13,7 +13,7 @@
     "build": "npm run build:ui && npm run build:server",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.ui.json --noEmit",
     "start": "tsx src/server/main.ts",
-    "start:http": "tsx src/server/main.ts --http --port 3001",
+    "start:http": "tsx src/server/main.ts --http --port 3002",
     "dev:ui": "vite --host 127.0.0.1 --port 43123",
     "test": "npm run build:ui && tsx --test test/*.ts",
     "smoke:ui": "tsx scripts/smoke-ui.ts"

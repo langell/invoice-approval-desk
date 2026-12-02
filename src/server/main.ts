@@ -14,20 +14,20 @@ const HELP = `Invoice & expense approval desk
 
 Usage:
   npm start                 stdio transport (Claude Desktop, Cursor, VS Code)
-  npm start -- --http       Streamable HTTP on 127.0.0.1:3001
+  npm start -- --http       Streamable HTTP on 127.0.0.1:3002
   npm start -- --http --port 43117
 
 Options:
   --stdio          Speak MCP on stdin/stdout (default)
   --http           Serve Streamable HTTP at /mcp
-  --port <number>  HTTP port (default 3001, or PORT)
+  --port <number>  HTTP port (default 3002, or PORT)
   --host <name>    HTTP host (default 127.0.0.1)
   --help           Show this message
 `;
 
 export function parseArgs(argv: string[]): CliOptions {
   let http = false;
-  let port = Number(process.env.PORT ?? 3001);
+  let port = Number(process.env.PORT ?? 3002);
   let host = process.env.HOST ?? "127.0.0.1";
 
   for (let index = 0; index < argv.length; index += 1) {
